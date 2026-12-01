@@ -39,7 +39,13 @@
   <section class="hero">
     <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="avatar-wrap">
-      <img class="avatar" src="/assets/elmer-480.jpg" alt="Elf Elmer grinning in his workshop in a red knit hat and round glasses" width="240" height="240">
+      <div class="coin-rotator">
+        <img class="avatar is-active" src="/assets/coins/deed1-front.jpg" alt="Elf Elmer Good Deed coin fronts, numbers 1 through 5" width="240" height="240">
+        <img class="avatar" src="/assets/coins/deed2-front.jpg" alt="" width="240" height="240">
+        <img class="avatar" src="/assets/coins/deed3-front.jpg" alt="" width="240" height="240">
+        <img class="avatar" src="/assets/coins/deed4-front.jpg" alt="" width="240" height="240">
+        <img class="avatar" src="/assets/coins/deed5-front.jpg" alt="" width="240" height="240">
+      </div>
       <img class="hat-badge" src="/assets/logo.svg" alt="" width="64" height="64">
     </div>
     <h1>Elf Elmer</h1>
@@ -133,6 +139,25 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 (function(){var a=document.getElementById('email-elmer');if(!a)return;
 var e=a.getAttribute('data-u')+String.fromCharCode(64)+a.getAttribute('data-d');
 a.href='mai'+'lto:'+e+'?subject='+encodeURIComponent('Elf Elmer business inquiry');a.title=e;})();
+(function(){
+  var root=document.querySelector('.coin-rotator');
+  if(!root)return;
+  var slides=[].slice.call(root.querySelectorAll('.avatar'));
+  if(slides.length<2)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var i=0,timer=null;
+  function tick(){
+    slides[i].classList.remove('is-active');
+    i=(i+1)%slides.length;
+    slides[i].classList.add('is-active');
+  }
+  function start(){ if(!timer) timer=setInterval(tick,3000); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden) stop(); else start();
+  });
+  start();
+})();
 </script>
 </body>
 </html>
