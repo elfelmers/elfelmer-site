@@ -15,7 +15,7 @@
 .pack-hero h1{font-size:clamp(2.4rem,9vw,3.6rem)}
 .pack-hero p{max-width:34rem;margin:.4rem auto;font-size:1.05rem}
 .pack-grid{display:grid;gap:1rem;margin-top:1rem}
-.pack{background:#fff;border:2px solid #0f513222;border-radius:18px;padding:1rem;text-align:center;display:flex;flex-direction:column;align-items:center}
+.pack{min-width:0;background:#fff;border:2px solid #0f513222;border-radius:18px;padding:1rem;text-align:center;display:flex;flex-direction:column;align-items:center}
 .pack h3{font-family:"Mountains of Christmas",cursive;font-size:1.7rem;margin:.4rem 0 0;color:var(--green);line-height:1.1}
 .pack .tag{font-weight:900;color:var(--red);font-size:.9rem;letter-spacing:.04em;text-transform:uppercase}
 .pack .price{font-size:2rem;font-weight:900;color:var(--red-d);margin:.1rem 0}
@@ -26,6 +26,7 @@
 .stack img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 3px 8px #0006;margin-left:-26px;background:#111}
 .stack img:first-child{margin-left:0}
 .stack.one img{width:110px;height:110px}
+.stack.five img{width:62px;height:62px;margin-left:-14px}.stack.five img:first-child{margin-left:0}
 .soon-pack{opacity:.95;border-style:dashed}
 .soon-pack .stack img{filter:grayscale(.55) brightness(.9)}
 .odds{width:100%;border-collapse:collapse;margin:.6rem 0;font-size:.97rem}
@@ -82,7 +83,7 @@
       </article>
       <article class="pack">
         <span class="tag">Blind · best value</span>
-        <div class="stack"><img src="/assets/coins/deed5-front.jpg" alt="Good Deed coin 5"><img src="/assets/coins/deed2-front.jpg" alt="Good Deed coin 2"><img src="/assets/coins/deed6-front.jpg" alt="Good Deed coin 6"><img src="/assets/coins/deed3-front.jpg" alt="Good Deed coin 3"><img src="/assets/coins/deed1-front.jpg" alt="Good Deed coin 1"></div>
+        <div class="stack five"><img src="/assets/coins/deed5-front.jpg" alt="Good Deed coin 5"><img src="/assets/coins/deed2-front.jpg" alt="Good Deed coin 2"><img src="/assets/coins/deed6-front.jpg" alt="Good Deed coin 6"><img src="/assets/coins/deed3-front.jpg" alt="Good Deed coin 3"><img src="/assets/coins/deed1-front.jpg" alt="Good Deed coin 1"></div>
         <h3>Patrol Pack 5-Pack</h3>
         <div class="price">$19.99</div>
         <p>Five different random coins for the Naughty List Patrol. Every pack has at least one holiday red or green coin.</p>
@@ -91,7 +92,7 @@
       </article>
       <article class="pack soon-pack">
         <span class="tag">Coming soon</span>
-        <div class="stack"><img src="/assets/coins/deed1-front.jpg" alt=""><img src="/assets/coins/deed2-front.jpg" alt=""><img src="/assets/coins/deed3-front.jpg" alt=""><img src="/assets/coins/deed4-front.jpg" alt=""><img src="/assets/coins/deed5-front.jpg" alt=""></div>
+        <div class="stack five"><img src="/assets/coins/deed1-front.jpg" alt=""><img src="/assets/coins/deed2-front.jpg" alt=""><img src="/assets/coins/deed3-front.jpg" alt=""><img src="/assets/coins/deed4-front.jpg" alt=""><img src="/assets/coins/deed5-front.jpg" alt=""></div>
         <h3>Complete Workshop Set</h3>
         <div class="price">$39.99</div>
         <p>All 10 Good Deed faces, guaranteed, no gambling. Faces 7 to 10 are still being finished in the workshop.</p>
