@@ -65,7 +65,7 @@ button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
         <h3>Good Deed Coin: Single Random</h3>
         <p>One random 40 mm Good Deed coin, sealed in a kraft envelope. You find out which face when you open it.</p>
         <div class="price">$7.99</div>
-        <button type="button" class="btn-small buy" data-checkout="PENDING_STRIPE_PAYMENT_LINK">Buy · checkout opens soon</button>
+        <button type="button" class="btn-small buy" data-checkout="https://buy.stripe.com/28E9AT3he94C9P34UpeZ200">Buy · preview checkout</button>
       </article>
       <article class="shop-card" data-source="direct" data-status="preview">
         <div class="stack "><img src="/assets/coins/deed2-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed4-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed5-front.jpg" alt="" width="84" height="84"></div>
@@ -73,7 +73,7 @@ button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
         <h3>Stocking Stuffer 3-Pack</h3>
         <p>Three random coins, no repeated faces in the pack.</p>
         <div class="price">$12.99</div>
-        <button type="button" class="btn-small buy" data-checkout="PENDING_STRIPE_PAYMENT_LINK">Buy · checkout opens soon</button>
+        <button type="button" class="btn-small buy" data-checkout="https://buy.stripe.com/fZuaEX8By4Om6CRdqVeZ201">Buy · preview checkout</button>
       </article>
       <article class="shop-card" data-source="direct" data-status="preview">
         <div class="stack five"><img src="/assets/coins/deed1-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed3-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed2-color.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed4-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed5-color.jpg" alt="" width="84" height="84"></div>
@@ -81,7 +81,7 @@ button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
         <h3>Patrol Pack 5-Pack</h3>
         <p>Five random coins, no repeated faces, with at least one red or green coin.</p>
         <div class="price">$19.99</div>
-        <button type="button" class="btn-small buy" data-checkout="PENDING_STRIPE_PAYMENT_LINK">Buy · checkout opens soon</button>
+        <button type="button" class="btn-small buy" data-checkout="https://buy.stripe.com/6oU7sL6tqa8G2mB86BeZ202">Buy · preview checkout</button>
       </article>
       <article class="shop-card is-soon" data-source="direct" data-status="coming-soon">
         <div class="stack five"><img src="/assets/coins/deed1-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed2-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed3-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed4-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed5-front.jpg" alt="" width="84" height="84"></div>
@@ -92,7 +92,7 @@ button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
         <span class="btn-small soon">Coming soon</span>
       </article>
     </div>
-    <p class="note">Preview note: the Buy buttons are placeholders. Checkout (Stripe, US shipping addresses) isn't connected yet.</p>
+    <p class="note">Preview note: Buy opens a Stripe checkout page that collects a U.S. shipping address. The Payment Links are deactivated, so nothing can be charged. You should see “This item isn’t for sale yet.”</p>
     <p class="fine"><a href="/coin-packs.html">See the full odds and pack details</a></p>
   </section>
 
@@ -178,11 +178,10 @@ button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
 <div id="checkout-msg" role="status" aria-live="polite"></div>
 <script>
 (function(){
-  var msg=document.getElementById('checkout-msg'),t;
   document.querySelectorAll('button[data-checkout]').forEach(function(b){
     b.addEventListener('click',function(){
-      msg.textContent='Preview only: checkout isn\u2019t connected yet, so nothing was charged.';
-      msg.style.display='block';clearTimeout(t);t=setTimeout(function(){msg.style.display='none'},3500);
+      var u=b.getAttribute('data-checkout');
+      if(u&&u.indexOf('https://buy.stripe.com/')===0) window.open(u,'_blank','noopener');
     });
   });
 })();

@@ -2,17 +2,18 @@
 
 Page: `shop.html` (noindex, PREVIEW banner). Linked only from the nav on this branch ("Storefront (preview)").
 
-## Stripe status (checked 2026-12-01)
-- user-Stripe connector sees one LIVE account: Elf Elmers Workshop (acct_1UeiOrDxE5huAmQh). No products exist.
-- Read works. Write does NOT: creating an inactive product failed with "sign-in did not grant a permission". Nothing was created.
-- Coin Buy buttons are placeholders (`data-checkout="PENDING_STRIPE_PAYMENT_LINK"`); they only show a "preview, nothing charged" message.
+## Stripe (Elf Elmers Workshop, acct_1UeiOrDxE5huAmQh, livemode)
 
-## Needed from Tory to wire checkout
-1. Reconnect Stripe to Grok Bot and approve every permission on the consent screen (write access).
-2. Say whether to collect sales tax (Stripe Tax) on coin sales.
-3. Approve prices ($7.99 / $12.99 / $19.99; Workshop Set $39.99 stays Coming soon).
-Then: create inactive Products + Prices, one Payment Link per coin item (US shipping address, shipping rate), keep deactivated until Tory approves, paste URLs into the buttons.
+Write access worked on 2026-12-02 after Tory reapproved permissions. Automatic tax is off (no CA seller's permit yet). Prices have `tax_behavior: exclusive` so Stripe Tax can be added later by activating the links and setting `automatic_tax.enabled=true` (plus a CA tax registration). No shipping rate is attached; checkout collects a US address only (shipping $0 until a rate is added).
 
-## Notes
-- Fourthwall cards are the 7 products public on elf-elmer-shop.fourthwall.com on 2026-12-01. Hidden/draft Fourthwall products are not visible from the public site and are not shown.
-- Printful snapbacks: nothing is live. Cards are "Coming soon", no price, no link, images are AI concept renders (labelled).
+Payment Links cannot be created against inactive products or prices, so those were briefly activated, the links were created, then products, prices and links were all set back to inactive. Links also needed `payment_method_types: ["card"]` because the Dashboard had no payment methods enabled.
+
+| Item | Price | Product | Price ID | Payment Link | URL | State |
+|---|---|---|---|---|---|---|
+| Good Deed Coin: Single Random | $7.99 | prod_VjcJ6O33luvIOv | price_1Ui95UDxE5huAmQhqHdpnAz1 | plink_1Ui96GDxE5huAmQhIp9LKyXK | https://buy.stripe.com/28E9AT3he94C9P34UpeZ200 | product, price and link all inactive |
+| Stocking Stuffer 3-Pack | $12.99 | prod_VjcKrYz9TKAd2n | price_1Ui95VDxE5huAmQhHnkFJ1ma | plink_1Ui96MDxE5huAmQhFGAByMtV | https://buy.stripe.com/fZuaEX8By4Om6CRdqVeZ201 | product, price and link all inactive |
+| Patrol Pack 5-Pack | $19.99 | prod_VjcK36GoR92V62 | price_1Ui95WDxE5huAmQhxcBVlqXg | plink_1Ui96NDxE5huAmQhXsNF5OR2 | https://buy.stripe.com/6oU7sL6tqa8G2mB86BeZ202 | product, price and link all inactive |
+
+Complete Workshop Set ($39.99) is Coming Soon only; no Stripe objects.
+
+To go live later: activate the 3 products, 3 prices and 3 Payment Links, add a shipping rate if Tory wants one, and only then push/deploy after Tory approves the page.
