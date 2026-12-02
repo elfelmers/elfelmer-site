@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Shop · Elf Elmer (PREVIEW)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.preview-banner{position:relative;z-index:6;background:#a51c2b;color:#fff;text-align:center;font-weight:900;font-size:.9rem;padding:.4rem .6rem}
+.shop-hero{text-align:center;color:var(--cream);padding:2rem 0 .5rem}
+.shop-hero h1{font-size:clamp(2.6rem,10vw,3.8rem)}
+.shop-hero p{max-width:34rem;margin:.4rem auto;font-size:1.05rem}
+.shop-grid{grid-template-columns:1fr}
+.shop-card{min-width:0;display:flex;flex-direction:column;align-items:center;border-style:solid;border-color:#0f513222}
+.shop-card .prod{width:100%;max-width:240px;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#f3ecd9}
+.imgwrap .prod{aspect-ratio:1}
+.imgwrap{position:relative;width:100%;max-width:240px}
+.imgwrap .prod{display:block}
+.concept{position:absolute;top:.4rem;left:.4rem;background:#2b1d14cc;color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .5rem;border-radius:99px}
+.shop-card h3{font-family:"Mountains of Christmas",cursive;font-size:1.5rem;color:var(--green);line-height:1.1}
+.shop-card p{flex:1;margin:0 0 .5rem}
+.price{font-size:1.7rem;font-weight:900;color:var(--red-d);margin:.1rem 0 .6rem}
+.tag{font-weight:900;color:var(--red);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-top:.4rem}
+.stack{display:flex;justify-content:center;margin:.3rem 0 .2rem}
+.stack img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 3px 8px #0006;margin-left:-26px;background:#111}
+.stack img:first-child{margin-left:0}
+.stack.one img{width:110px;height:110px}
+.stack.five img{width:56px;height:56px;margin-left:-12px}.stack.five img:first-child{margin-left:0}
+.is-soon{border-style:dashed}
+.is-soon .stack img{filter:grayscale(.55) brightness(.9)}
+button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
+.note{background:#fff3cd;border:2px solid #e0b100;border-radius:12px;padding:.6rem .8rem;font-weight:700;font-size:.9rem;margin:.8rem 0}
+.fine{font-size:.85rem;opacity:.85;text-align:center}
+#checkout-msg{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:20;background:#2b1d14;color:#fff;border-radius:12px;padding:.7rem 1rem;max-width:92vw;font-weight:700;display:none;text-align:center}
+@media (min-width:600px){.shop-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:760px){.shop-grid.three{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="preview-banner" role="note">PREVIEW ONLY · not live · nothing here is for sale yet · prices not final</div>
+<div class="snow" aria-hidden="true"></div>
+<header class="topbar">
+  <a href="/" class="brand"><img src="/assets/logo.svg" alt="" width="36" height="36"> Elf Elmer</a>
+  <nav><a href="/#follow">Follow</a><a href="/shop.html" aria-current="page">Shop</a><a href="#merch">Merch</a></nav>
+</header>
+
+<main id="top">
+  <section class="shop-hero">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>Elf Elmer Shop</h1>
+    <p>Good Deed coins made at the workshop bench, plus official Elf Elmer merch.</p>
+  </section>
+
+  <section id="coins" class="card-section">
+    <h2><span aria-hidden="true">🪙</span> Good Deed Coins</h2>
+    <p class="section-lede">Made in the workshop and checked out right here on elfelmer.com. Every pack is a surprise. No repeated faces inside a pack.</p>
+    <div class="shop-grid">
+      <article class="shop-card" data-source="direct" data-status="preview">
+        <div class="stack one"><img src="/assets/coins/deed1-front.jpg" alt="" width="84" height="84"></div>
+        <div class="tag">1 coin</div>
+        <h3>Good Deed Coin: Single Random</h3>
+        <p>One random 40 mm Good Deed coin, sealed in a kraft envelope. You find out which face when you open it.</p>
+        <div class="price">$7.99</div>
+        <button type="button" class="btn-small buy" data-checkout="PENDING_STRIPE_PAYMENT_LINK">Buy · checkout opens soon</button>
+      </article>
+      <article class="shop-card" data-source="direct" data-status="preview">
+        <div class="stack "><img src="/assets/coins/deed2-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed4-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed5-front.jpg" alt="" width="84" height="84"></div>
+        <div class="tag">3 coins</div>
+        <h3>Stocking Stuffer 3-Pack</h3>
+        <p>Three random coins, no repeated faces in the pack.</p>
+        <div class="price">$12.99</div>
+        <button type="button" class="btn-small buy" data-checkout="PENDING_STRIPE_PAYMENT_LINK">Buy · checkout opens soon</button>
+      </article>
+      <article class="shop-card" data-source="direct" data-status="preview">
+        <div class="stack five"><img src="/assets/coins/deed1-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed3-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed2-color.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed4-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed5-color.jpg" alt="" width="84" height="84"></div>
+        <div class="tag">5 coins</div>
+        <h3>Patrol Pack 5-Pack</h3>
+        <p>Five random coins, no repeated faces, with at least one red or green coin.</p>
+        <div class="price">$19.99</div>
+        <button type="button" class="btn-small buy" data-checkout="PENDING_STRIPE_PAYMENT_LINK">Buy · checkout opens soon</button>
+      </article>
+      <article class="shop-card is-soon" data-source="direct" data-status="coming-soon">
+        <div class="stack five"><img src="/assets/coins/deed1-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed2-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed3-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed4-front.jpg" alt="" width="84" height="84"><img src="/assets/coins/deed5-front.jpg" alt="" width="84" height="84"></div>
+        <div class="tag">All 10 faces</div>
+        <h3>Complete Workshop Set</h3>
+        <p>Every face in a numbered display tray. Not ready yet.</p>
+        <div class="price">$39.99</div>
+        <span class="btn-small soon">Coming soon</span>
+      </article>
+    </div>
+    <p class="note">Preview note: the Buy buttons are placeholders. Checkout (Stripe, US shipping addresses) isn't connected yet.</p>
+    <p class="fine"><a href="/coin-packs.html">See the full odds and pack details</a></p>
+  </section>
+
+  <section id="merch" class="card-section">
+    <h2><span aria-hidden="true">👕</span> Official Merch</h2>
+    <p class="section-lede">Stickers and tees printed and shipped by Fourthwall. These buttons open the item on our Fourthwall shop, where you check out.</p>
+    <div class="shop-grid three">
+      <article class="shop-card" data-source="fourthwall" data-status="live">
+        <img class="prod" src="/assets/shop/sticker-merry-christmas.jpg" alt="Merry Christmas Elmer Sticker" width="240" height="320" loading="lazy">
+        <h3>Merry Christmas Elmer Sticker</h3>
+        <p>Satin vinyl sticker, 2" to 4".</p>
+        <div class="price">From $5.99</div>
+        <a class="btn-small" href="https://elf-elmer-shop.fourthwall.com/products/good-deed-1-sticker" target="_blank" rel="noopener">View on Fourthwall →</a>
+      </article>
+      <article class="shop-card" data-source="fourthwall" data-status="live">
+        <img class="prod" src="/assets/shop/sticker-game-on-santa.jpg" alt="Game On, Santa Sticker" width="240" height="320" loading="lazy">
+        <h3>Game On, Santa Sticker</h3>
+        <p>Satin vinyl sticker, 2" to 4".</p>
+        <div class="price">From $5.99</div>
+        <a class="btn-small" href="https://elf-elmer-shop.fourthwall.com/products/good-deeds-2-sticker" target="_blank" rel="noopener">View on Fourthwall →</a>
+      </article>
+      <article class="shop-card" data-source="fourthwall" data-status="live">
+        <img class="prod" src="/assets/shop/sticker-believe.jpg" alt="Believe Sticker" width="240" height="320" loading="lazy">
+        <h3>Believe Sticker</h3>
+        <p>Satin vinyl sticker, 2" to 4".</p>
+        <div class="price">From $5.99</div>
+        <a class="btn-small" href="https://elf-elmer-shop.fourthwall.com/products/good-deeds-3-sticker" target="_blank" rel="noopener">View on Fourthwall →</a>
+      </article>
+      <article class="shop-card" data-source="fourthwall" data-status="live">
+        <img class="prod" src="/assets/shop/sticker-ho-ho-ho.jpg" alt="Ho Ho Ho! Sticker" width="240" height="320" loading="lazy">
+        <h3>Ho Ho Ho! Sticker</h3>
+        <p>Satin vinyl sticker, 2" to 4".</p>
+        <div class="price">From $5.99</div>
+        <a class="btn-small" href="https://elf-elmer-shop.fourthwall.com/products/good-deeds-4-sticker" target="_blank" rel="noopener">View on Fourthwall →</a>
+      </article>
+      <article class="shop-card" data-source="fourthwall" data-status="live">
+        <img class="prod" src="/assets/shop/sticker-jolly-vibes.jpg" alt="Jolly Vibes Sticker" width="240" height="320" loading="lazy">
+        <h3>Jolly Vibes Sticker</h3>
+        <p>Satin vinyl sticker, 2" to 4".</p>
+        <div class="price">From $5.99</div>
+        <a class="btn-small" href="https://elf-elmer-shop.fourthwall.com/products/good-deeds-5-sticker" target="_blank" rel="noopener">View on Fourthwall →</a>
+      </article>
+      <article class="shop-card" data-source="fourthwall" data-status="live">
+        <img class="prod" src="/assets/shop/sticker-pack-5.jpg" alt="Elf Elmer Christmas Sticker Pack (5)" width="240" height="320" loading="lazy">
+        <h3>Elf Elmer Christmas Sticker Pack (5)</h3>
+        <p>All five Elmer stickers on one sheet.</p>
+        <div class="price">$14.99</div>
+        <a class="btn-small" href="https://elf-elmer-shop.fourthwall.com/products/good-deeds-sticker-pack-1-5" target="_blank" rel="noopener">View on Fourthwall →</a>
+      </article>
+      <article class="shop-card" data-source="fourthwall" data-status="live">
+        <img class="prod" src="/assets/shop/nice-list-tee.jpg" alt="Nice List Approved Tee" width="240" height="320" loading="lazy">
+        <h3>Nice List Approved Tee</h3>
+        <p>Soft tee in black, navy, forest, white or heather.</p>
+        <div class="price">From $19.99</div>
+        <a class="btn-small" href="https://elf-elmer-shop.fourthwall.com/products/nice-list-approved-tee" target="_blank" rel="noopener">View on Fourthwall →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="hats" class="card-section">
+    <h2><span aria-hidden="true">🧢</span> Embroidered Snapbacks</h2>
+    <p class="section-lede">Coming soon. These are concept sketches, not final products. No prices yet.</p>
+    <div class="shop-grid">
+      <article class="shop-card is-soon" data-source="printful" data-status="coming-soon">
+        <div class="imgwrap"><img class="prod" src="/assets/shop/concept-snap-green-good-deed-patch.jpg" alt="Good Deed Coin Patch Snapback (concept art)" width="320" height="320" loading="lazy"><span class="concept">Concept</span></div>
+        <h3>Good Deed Coin Patch Snapback</h3>
+        <p>Green flat-brim snapback with a Good Deed coin patch.</p>
+        <span class="btn-small soon">Coming soon</span>
+      </article>
+      <article class="shop-card is-soon" data-source="printful" data-status="coming-soon">
+        <div class="imgwrap"><img class="prod" src="/assets/shop/concept-snap-tan-naughty-list-patrol-patch.jpg" alt="Naughty List Patrol Patch Snapback (concept art)" width="320" height="320" loading="lazy"><span class="concept">Concept</span></div>
+        <h3>Naughty List Patrol Patch Snapback</h3>
+        <p>Tan flat-brim snapback with a Naughty List Patrol patch.</p>
+        <span class="btn-small soon">Coming soon</span>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>© Elf Elmer · <a href="/">Back to the main page</a></p>
+</footer>
+<div id="checkout-msg" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var msg=document.getElementById('checkout-msg'),t;
+  document.querySelectorAll('button[data-checkout]').forEach(function(b){
+    b.addEventListener('click',function(){
+      msg.textContent='Preview only: checkout isn\u2019t connected yet, so nothing was charged.';
+      msg.style.display='block';clearTimeout(t);t=setTimeout(function(){msg.style.display='none'},3500);
+    });
+  });
+})();
+</script>
+</body>
+</html>

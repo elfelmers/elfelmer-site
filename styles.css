@@ -82,3 +82,4 @@ footer{position:relative;z-index:1;text-align:center;color:var(--cream);opacity:
   .card-section{padding:1.8rem 1.6rem}
 }
 @media (max-width:380px){.topbar nav{gap:.6rem;font-size:.85rem}}
+@media (max-width:480px){.topbar{gap:.4rem}.brand{white-space:nowrap;font-size:1.4rem}.topbar nav{gap:.6rem;font-size:.82rem;flex-wrap:wrap;justify-content:flex-end}}
