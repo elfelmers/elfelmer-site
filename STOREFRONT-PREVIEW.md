@@ -28,3 +28,11 @@ The Stripe connector's OpenAPI (2026-09-30.preview) does not include create/list
 Planned rates (to create once the API is available):
 - USPS Ground Advantage, fixed_amount 800 usd, tax_behavior exclusive, delivery estimate 3–5 business days, for plink_1Ui96GDxE5huAmQhIp9LKyXK and plink_1Ui96MDxE5huAmQhFGAByMtV
 - Free USPS Ground Advantage, fixed_amount 0, for plink_1Ui96NDxE5huAmQhXsNF5OR2
+
+
+## Shipping rates attached (2026-12-04)
+
+Updated existing Payment Links in place (no new URLs). All remain inactive. Tax off.
+
+- USPS Ground Advantage $8.00: `shr_1Uj9gPDxE5huAmQhz5xEulvk` on Single `plink_1Ui96GDxE5huAmQhIp9LKyXK` (shipping_amount 800) and 3-pack `plink_1Ui96MDxE5huAmQhFGAByMtV` (shipping_amount 800)
+- Free USPS Ground Advantage $0.00: `shr_1Uj9gbDxE5huAmQhtufxpXC1` on 5-pack `plink_1Ui96NDxE5huAmQhXsNF5OR2` (shipping_amount 0)
