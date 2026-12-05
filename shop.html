@@ -23,7 +23,8 @@
 .concept{position:absolute;top:.4rem;left:.4rem;background:#2b1d14cc;color:#fff;font-size:.7rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;padding:.15rem .5rem;border-radius:99px}
 .shop-card h3{font-family:"Mountains of Christmas",cursive;font-size:1.5rem;color:var(--green);line-height:1.1}
 .shop-card p{flex:1;margin:0 0 .5rem}
-.price{font-size:1.7rem;font-weight:900;color:var(--red-d);margin:.1rem 0 .6rem}
+.price{font-size:1.7rem;font-weight:900;color:var(--red-d);margin:.1rem 0 0}
+.ship{font-size:.9rem;font-weight:800;color:var(--green);margin:.15rem 0 .6rem}
 .tag{font-weight:900;color:var(--red);font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;margin-top:.4rem}
 .stack{display:flex;justify-content:center;margin:.3rem 0 .2rem}
 .stack img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 3px 8px #0006;margin-left:-26px;background:#111}
@@ -65,6 +66,7 @@ button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
         <h3>Good Deed Coin: Single Random</h3>
         <p>One random 40 mm Good Deed coin, sealed in a kraft envelope. You find out which face when you open it.</p>
         <div class="price">$7.99</div>
+        <div class="ship">$8 U.S. shipping</div>
         <button type="button" class="btn-small buy" data-checkout="https://buy.stripe.com/28E9AT3he94C9P34UpeZ200">Buy · preview checkout</button>
       </article>
       <article class="shop-card" data-source="direct" data-status="preview">
@@ -73,6 +75,7 @@ button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
         <h3>Stocking Stuffer 3-Pack</h3>
         <p>Three random coins, no repeated faces in the pack.</p>
         <div class="price">$12.99</div>
+        <div class="ship">$8 U.S. shipping</div>
         <button type="button" class="btn-small buy" data-checkout="https://buy.stripe.com/fZuaEX8By4Om6CRdqVeZ201">Buy · preview checkout</button>
       </article>
       <article class="shop-card" data-source="direct" data-status="preview">
@@ -81,6 +84,7 @@ button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
         <h3>Patrol Pack 5-Pack</h3>
         <p>Five random coins, no repeated faces, with at least one red or green coin.</p>
         <div class="price">$19.99</div>
+        <div class="ship">Free U.S. shipping</div>
         <button type="button" class="btn-small buy" data-checkout="https://buy.stripe.com/6oU7sL6tqa8G2mB86BeZ202">Buy · preview checkout</button>
       </article>
       <article class="shop-card is-soon" data-source="direct" data-status="coming-soon">
@@ -92,7 +96,7 @@ button.btn-small{border:0;font:inherit;font-weight:900;cursor:pointer}
         <span class="btn-small soon">Coming soon</span>
       </article>
     </div>
-    <p class="note">Preview note: Buy opens a Stripe checkout page that collects a U.S. shipping address. The Payment Links are deactivated, so nothing can be charged. You should see “This item isn’t for sale yet.”</p>
+    <p class="note">Preview note: U.S. shipping only. The page will show $8 shipping on the single and 3-pack and free shipping on the 5-pack. The Payment Links are still deactivated, so nothing can be charged. Stripe shipping rates could not be attached yet, so checkout would still show $0 shipping until those rates are added.</p>
     <p class="fine"><a href="/coin-packs.html">See the full odds and pack details</a></p>
   </section>
 

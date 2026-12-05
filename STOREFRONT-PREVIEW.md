@@ -17,3 +17,14 @@ Payment Links cannot be created against inactive products or prices, so those we
 Complete Workshop Set ($39.99) is Coming Soon only; no Stripe objects.
 
 To go live later: activate the 3 products, 3 prices and 3 Payment Links, add a shipping rate if Tory wants one, and only then push/deploy after Tory approves the page.
+
+
+## Shipping (2026-12-04, not attached yet)
+
+Tory chose $8 flat USPS Ground Advantage on the Single and 3-pack, and free shipping on the 5-pack. Tax stays off.
+
+The Stripe connector's OpenAPI (2026-09-30.preview) does not include create/list shipping rate operations (`PostShippingRates` is not available). Public Stripe docs still have POST /v1/shipping_rates, but this connector cannot call it. Existing Payment Links were left unchanged and inactive, with empty `shipping_options`. Checkout would still charge $0 shipping if the links were activated today.
+
+Planned rates (to create once the API is available):
+- USPS Ground Advantage, fixed_amount 800 usd, tax_behavior exclusive, delivery estimate 3–5 business days, for plink_1Ui96GDxE5huAmQhIp9LKyXK and plink_1Ui96MDxE5huAmQhFGAByMtV
+- Free USPS Ground Advantage, fixed_amount 0, for plink_1Ui96NDxE5huAmQhXsNF5OR2
