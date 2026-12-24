@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa Tracker · Night Shift Naughty List Patrol · Elf Elmer</title>
+<meta name="description" content="Elf Elmer's Santa Tracker: follow Santa westward across every time zone on Christmas Eve, straight from the workshop bench.">
+<link rel="canonical" href="https://elfelmer.com/santa-tracker.html">
+<meta name="theme-color" content="#0f5132">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elf Elmer">
+<meta property="og:title" content="Santa Tracker · Elf Elmer">
+<meta property="og:description" content="Night Shift Naughty List Patrol. Follow Santa from one time zone to the next.">
+<meta property="og:url" content="https://elfelmer.com/santa-tracker.html">
+<meta property="og:image" content="https://elfelmer.com/assets/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/santa-tracker.css">
+</head>
+<body class="tracker-page">
+<div class="snow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a href="/" class="brand"><img src="/assets/logo.svg" alt="" width="36" height="36"> Elf Elmer</a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/santa-tracker.html" aria-current="page">Tracker</a>
+    <a href="/shop.html">Shop</a>
+  </nav>
+</header>
+
+<main id="top" class="tracker-main">
+  <section class="tracker-hero">
+    <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="kicker">Straight from the workshop bench</p>
+    <h1>Santa Tracker</h1>
+    <p class="tagline">Night Shift Naughty List Patrol</p>
+    <p>Follow Santa westward, one time zone at a time, from the first midnight at Kiritimati all the way home to the North Pole.</p>
+  </section>
+
+  <section class="scrubber" aria-label="Preview and time travel">
+    <div class="scrubber-top">
+      <h2>Preview / Time Travel</h2>
+      <span class="scrubber-mode is-live" id="scrub-mode">Live</span>
+    </div>
+    <p class="clock-readout" id="clock-readout">Workshop clock loading…</p>
+    <div class="scrubber-controls">
+      <button type="button" id="scrub-play">Play</button>
+      <button type="button" id="scrub-speed">Speed 1×</button>
+      <input id="scrub-slider" type="range" min="0" max="1000" value="0" aria-label="Scrub through the Christmas Eve mission">
+      <button type="button" class="ghost" id="scrub-live">Back to Live</button>
+    </div>
+  </section>
+
+  <section class="hud-grid" aria-live="polite">
+    <article class="hud-card">
+      <p class="label">Current location</p>
+      <div class="status-badge flight" id="status-badge">Checking the sleigh…</div>
+      <p class="loc-city" id="loc-city">North Pole</p>
+      <p class="loc-meta" id="loc-region">Workshop launch pad</p>
+      <p class="loc-meta" id="loc-time">—</p>
+    </article>
+    <article class="hud-card">
+      <p class="label">Next stop</p>
+      <h2 id="next-city">Kiritimati</h2>
+      <p class="loc-meta" id="next-offset">UTC+14</p>
+      <p class="countdown" id="countdown">00:00:00</p>
+      <div class="next-times">
+        <span>Your time: <b id="next-you">—</b></span>
+        <span>Stop local: <b id="next-local">—</b></span>
+      </div>
+    </article>
+    <article class="hud-card">
+      <p class="label">Workshop stats</p>
+      <h2>Patrol tally</h2>
+      <div class="stats-row">
+        <div class="stat"><b id="progress">0 / 27</b><small>Time zones</small></div>
+        <div class="stat"><b id="gifts">0</b><small>Gifts delivered</small></div>
+        <div class="stat"><b id="cookies">0</b><small>Cookies sampled</small></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="card-section map-card">
+    <h2><span aria-hidden="true">🗺️</span> Follow the sleigh</h2>
+    <p class="section-lede">Gold bands are already visited. The red band is where Santa is working right now. Tap a stop for Elmer's patrol note.</p>
+    <div class="map-wrap">
+      <svg class="tracker-map" id="tracker-map" role="img" aria-label="World map showing Santa's time-zone patrol"></svg>
+    </div>
+    <div class="map-legend" aria-hidden="true">
+      <span><i class="swatch-dot visited"></i> Visited</span>
+      <span><i class="swatch-dot active"></i> Here now</span>
+      <span><i class="swatch-dot next"></i> Next</span>
+      <span><i class="swatch-dot upcoming"></i> Upcoming</span>
+    </div>
+    <div class="stop-panel" id="stop-panel"></div>
+  </section>
+
+  <div class="two-col">
+    <section class="card-section">
+      <h2><span aria-hidden="true">📜</span> Time-zone patrol list</h2>
+      <p class="section-lede">UTC+14 through UTC−12, plus launch and homecoming. The active zone stays highlighted.</p>
+      <div class="timeline" id="timeline"></div>
+    </section>
+    <section class="card-section">
+      <h2><span aria-hidden="true">📻</span> Patrol log</h2>
+      <p class="section-lede">Dispatch notes from Elmer as Santa enters each time zone.</p>
+      <ul class="log-list" id="patrol-log"></ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <p>© <span id="yr">2026</span> Elf Elmer · <a href="/">Home</a> · <a href="/shop.html">Shop</a> · Made in the workshop with creativity and imagination</p>
+</footer>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+<script src="/santa-tracker.js"></script>
+</body>
+</html>

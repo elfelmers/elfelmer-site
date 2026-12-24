@@ -67,6 +67,8 @@ h2{font-family:"Mountains of Christmas",cursive;font-size:2rem;margin:.2rem 0 .8
 .does .ico{font-size:2rem;line-height:1}
 .does b{margin:.35rem 0 .1rem;color:var(--green)}
 .does small{font-size:.85rem;opacity:.85}
+.home-tracker-cta{text-align:center}
+.home-tracker-cta p{max-width:34rem;margin:.2rem auto .9rem}
 .contact{text-align:center}
 .btn-email{display:inline-flex;align-items:center;gap:.5rem;margin:.2rem 0 .4rem;padding:.85rem 1.6rem;border-radius:99px;font-weight:900;font-size:1.1rem;text-decoration:none;color:#fff;
   background:var(--red);box-shadow:0 5px 0 var(--red-d),0 0 0 4px var(--gold);transition:transform .12s}
