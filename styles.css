@@ -69,6 +69,29 @@ h2{font-family:"Mountains of Christmas",cursive;font-size:2rem;margin:.2rem 0 .8
 .does small{font-size:.85rem;opacity:.85}
 .home-tracker-cta{text-align:center}
 .home-tracker-cta p{max-width:34rem;margin:.2rem auto .9rem}
+.xmas-clock{margin:.2rem auto 1rem;padding:.9rem .7rem .75rem;border-radius:18px;background:#fff;border:2px dashed #d6283955}
+.xmas-clock-kicker{margin:0;font-size:.75rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.xmas-clock-title{margin:.15rem 0 .7rem;font-family:"Mountains of Christmas",cursive;font-size:clamp(1.5rem,5vw,2rem);line-height:1.1;color:var(--green)}
+.xmas-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:0 auto;max-width:28rem}
+.xmas-tile{background:linear-gradient(#fff8e7,#fff);border:2px solid #0f513222;border-radius:14px;padding:.45rem .2rem .4rem;box-shadow:0 4px 0 var(--wood)}
+.xmas-tile b{display:block;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;font-size:clamp(1.35rem,6vw,1.9rem);line-height:1.1;color:var(--red-d);letter-spacing:.02em;min-width:2.2ch}
+.xmas-tile small{display:block;margin-top:.15rem;font-size:.72rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--green)}
+.xmas-note{margin:.7rem auto .35rem;font-size:.9rem;font-weight:700}
+.xmas-pop-stage{position:relative;min-height:2.6rem;margin:.15rem auto 0;overflow:hidden}
+.xmas-pop{margin:0;font-weight:800;color:var(--ink);transition:opacity .35s ease,transform .35s ease}
+.xmas-pop.is-out{opacity:0;transform:translateY(-10px)}
+.xmas-pop.is-in{opacity:0;transform:translateY(12px)}
+.xmas-clock.is-merry .xmas-tiles{opacity:.55}
+.xmas-clock.is-merry .xmas-clock-title{color:var(--red-d);font-size:clamp(2rem,7vw,2.6rem)}
+@media (max-width:380px){
+  .xmas-tiles{gap:.3rem}
+  .xmas-tile{padding:.4rem .1rem .35rem;border-radius:12px}
+  .xmas-tile small{font-size:.64rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .xmas-pop{transition:none}
+  .xmas-pop.is-out,.xmas-pop.is-in{transform:none}
+}
 .contact{text-align:center}
 .btn-email{display:inline-flex;align-items:center;gap:.5rem;margin:.2rem 0 .4rem;padding:.85rem 1.6rem;border-radius:99px;font-weight:900;font-size:1.1rem;text-decoration:none;color:#fff;
   background:var(--red);box-shadow:0 5px 0 var(--red-d),0 0 0 4px var(--gold);transition:transform .12s}
